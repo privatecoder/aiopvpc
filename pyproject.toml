@@ -45,7 +45,7 @@ markers = [
 
 [project]
 name = "aiopvpc"
-version = "5.1.0"
+version = "5.1.1"
 description = "Retrieval of Spanish Electricity hourly prices (PVPC)"
 authors = [{ name = "privatecoder" }]
 license = "MIT"
@@ -54,7 +54,7 @@ requires-python = ">=3.11,<4.0"
 dependencies = [
     "aiohttp (>=3.7.4.post0,<4.0.0)",
     "holidays (>=0.89,<1.0)",
-    "spanish-pvpc-holidays @ git+https://github.com/privatecoder/spanish-pvpc-holidays.git@25b6efba62ee474caed00f356765293a8f6aa28f",
+    "spanish-pvpc-holidays @ git+https://github.com/privatecoder/spanish-pvpc-holidays.git@2a1e6f89d6b428d231356a8385379896489667b1",
 ]
 
 [project.urls]

@@ -1411,7 +1411,7 @@ files = [
 
 [[package]]
 name = "spanish-pvpc-holidays"
-version = "1.1.0"
+version = "1.1.1"
 description = "Spanish PVPC P3/valle holidays with strict filtering rules"
 optional = false
 python-versions = ">=3.10,<4.0"
@@ -1425,8 +1425,8 @@ holidays = ["holidays (>=0.89)"]
 [package.source]
 type = "git"
 url = "https://github.com/privatecoder/spanish-pvpc-holidays.git"
-reference = "25b6efba62ee474caed00f356765293a8f6aa28f"
-resolved_reference = "25b6efba62ee474caed00f356765293a8f6aa28f"
+reference = "2a1e6f89d6b428d231356a8385379896489667b1"
+resolved_reference = "2a1e6f89d6b428d231356a8385379896489667b1"
 
 [[package]]
 name = "termcolor"
@@ -1625,4 +1625,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "016748f4396e829018661dc425e56d3a188e09c514f5c10cabab319b621bbd00"
+content-hash = "7ce1c4b9c84816a3a4936457a27369f651f8da75826631748073be6a2b0f239d"

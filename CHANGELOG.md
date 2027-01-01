@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## v5.1.1
 
 - Remove credentials from authentication errors and suppress redirects on private requests. Bound response and ZIP sizes and delay retries after provider refusal.
 - Validate hourly series and refresh missing local hours. Correct midnight handling in the Canary Islands and elapsed time across clock changes.
-- Use an offline calendar during CSV failures and year transitions. Keep CSV downloads off the event loop.
+- Pin `spanish-pvpc-holidays` 1.1.1 and use an offline calendar during CSV failures and year transitions. Keep CSV downloads off the event loop.
 
 ## v5.1.0
 
