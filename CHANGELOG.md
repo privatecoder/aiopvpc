@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Remove credentials from authentication errors and suppress redirects on private requests. Bound response and ZIP sizes and delay retries after provider refusal.
+- Validate hourly series and refresh missing local hours. Correct midnight handling in the Canary Islands and elapsed time across clock changes.
+- Use an offline calendar during CSV failures and year transitions. Keep CSV downloads off the event loop.
+
+## v5.1.0
+
+- Require Python 3.11+, migrate to PEP 621 metadata, and check types and formatting in CI.
+- Handle ZIP archives, incorrect media types and malformed responses. Distinguish invalid tokens from temporary errors and clear stale indexed prices.
+
+## v5.0.2
+
+- Start checking for tomorrow's prices at 20:20 Madrid time.
+
 ## [v5.0.1](https://github.com/privatecoder/aiopvpc/tree/v5.0.1) - 🐛 Fix partial data on first load with API token (2026-02-22)
 
 [Full Changelog](https://github.com/privatecoder/aiopvpc/compare/v5.0.0...v5.0.1)

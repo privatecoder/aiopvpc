@@ -101,6 +101,7 @@ class MockAsyncSession:
 
     def __init__(self, status=200, exc=None, content_type="application/json"):
         """Set up desired mock response"""
+        self.headers = {}
         self._raw_response = _DEFAULT_EMPTY_VALUE
         self.status = status
         self.exc = exc
@@ -151,6 +152,15 @@ class MockAsyncSession:
                 ),
             )
         return self._raw_response
+
+    @property
+    def content(self):
+        return self
+
+    async def iter_chunked(self, size):
+        payload = await self.read()
+        for i in range(0, len(payload), size):
+            yield payload[i:i+size]
 
     async def read(self, *_args, **_kwargs):
         """Return the raw body bytes, like aiohttp's ClientResponse.read()."""

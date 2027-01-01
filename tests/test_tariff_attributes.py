@@ -42,7 +42,7 @@ def test_default_holiday_source_is_csv(monkeypatch):
 
     def _fake_get_pvpc_holidays(year, source="csv", **_kwargs):
         called["source"] = source
-        return {}
+        return {datetime(year, 1, 1, tzinfo=REFERENCE_TZ).date(): "Example"}
 
     monkeypatch.setattr(
         "aiopvpc.pvpc_tariff.get_pvpc_holidays", _fake_get_pvpc_holidays

@@ -172,8 +172,8 @@ def test_token_geo_zone_selection_is_explicit(caplog):
         ("2021-10-31 00:00:00", "esios_public", TZ_TEST, 25, 1, 25, True),
         ("2022-03-27 20:00:00", "esios_public", TZ_TEST, 23, 2, 23, False),
         ("2022-03-27 20:00:00+04:00", "esios_public", TZ_TEST, 23, 1, 23, False),
-        ("2021-10-30 21:00:00", "esios_public", TZ_TEST, 49, 2, 26, True),
-        ("2021-10-30 21:00:00+01:00", "esios_public", TZ_TEST, 49, 2, 26, True),
+        ("2021-10-30 21:00:00", "esios_public", TZ_TEST, 49, 2, 25, True),
+        ("2021-10-30 21:00:00+01:00", "esios_public", TZ_TEST, 49, 2, 25, True),
         ("2021-10-30 00:00:00", "esios_public", REFERENCE_TZ, 24, 1, 24, True),
         ("2021-10-31 00:00:00", "esios_public", REFERENCE_TZ, 25, 1, 25, True),
         ("2022-03-27 20:00:00", "esios_public", REFERENCE_TZ, 23, 2, 23, False),
@@ -218,6 +218,10 @@ async def test_price_extract(
     if has_prices:
         last_dt, last_p = list(api_data.sensors[KEY_PVPC].items())[-1]
         assert last_dt.astimezone(timezone).hour == 23
+        if n_prices_8h == 25:
+            first = min(api_data.sensors[KEY_PVPC]).astimezone(timezone)
+            assert first.hour == 0
+            assert first.date() == last_dt.astimezone(timezone).date()
 
 
 @pytest.mark.asyncio
